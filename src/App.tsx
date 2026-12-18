@@ -34,6 +34,7 @@ import { CodeEditorPane } from './components/CodeEditorPane';
 import { TimelinePane } from './components/TimelinePane';
 import { ExportModal } from './components/ExportModal';
 import { AutoContentModal } from './components/AutoContentModal';
+import { getInitialLang, saveLang, UI_TEXT, UiLang } from './i18n';
 
 export function App() {
   const defaultSpec = PROJECT_TEMPLATES[0].spec;
@@ -54,6 +55,13 @@ export function App() {
   const [selectedClipId, setSelectedClipId] = useState<string | null>(null);
   const [showExportModal, setShowExportModal] = useState<boolean>(false);
   const [showAutoModal, setShowAutoModal] = useState<boolean>(false);
+  const [lang, setLang] = useState<UiLang>(() => getInitialLang());
+  const t = UI_TEXT[lang];
+
+  const handleToggleLang = (next: UiLang) => {
+    setLang(next);
+    saveLang(next);
+  };
 
   // Canvas & interactive drag refs
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -639,7 +647,7 @@ export function App() {
               </span>
             </div>
             <p className="text-[11px] text-slate-400 hidden xl:block">
-              Automatic Photo/Video to Styled Video Code
+              {t.subtitle}
             </p>
           </div>
         </div>
@@ -648,7 +656,7 @@ export function App() {
         <div className="flex items-center gap-2 overflow-x-auto">
           <div className="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1.5 rounded-xl border border-slate-800">
             <FolderOpen className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span className="text-xs text-slate-400 hidden md:inline">Style:</span>
+            <span className="text-xs text-slate-400 hidden md:inline">{t.styleLabel}</span>
             <select
               value={activeStyleId}
               onChange={(e) => handleSelectTemplate(e.target.value)}
@@ -665,19 +673,19 @@ export function App() {
           <button
             onClick={() => setShowAutoModal(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-pink-500/20 hover:from-amber-500/30 hover:to-pink-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition shrink-0"
-            title="Open Automatic Video Content Generator (Randomize Photos/Videos with Style Templates)"
+            title={t.autoWizardTitle}
           >
             <Wand2 className="w-3.5 h-3.5 text-amber-400" />
-            <span>Auto Content Wizard</span>
+            <span>{t.autoWizard}</span>
           </button>
 
           <button
             onClick={handleQuickShuffle}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition shrink-0"
-            title="Randomly shuffle media cuts & camera zoom angles"
+            title={t.shuffleCutsTitle}
           >
             <Dices className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="hidden md:inline">Shuffle Cuts</span>
+            <span className="hidden md:inline">{t.shuffleCuts}</span>
           </button>
 
           <div className="hidden lg:flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
@@ -714,8 +722,22 @@ export function App() {
           </div>
         </div>
 
-        {/* Right Actions: Batch Upload Media & Export Video */}
+        {/* Right Actions: Language Toggle, Batch Upload Media & Export Video */}
         <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[11px] font-bold">
+            <button
+              onClick={() => handleToggleLang('th')}
+              className={`px-2 py-1 rounded-md transition ${lang === 'th' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+            >
+              TH
+            </button>
+            <button
+              onClick={() => handleToggleLang('en')}
+              className={`px-2 py-1 rounded-md transition ${lang === 'en' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+            >
+              ENG
+            </button>
+          </div>
           <input
             ref={fileInputRef}
             type="file"
@@ -727,10 +749,10 @@ export function App() {
           <button
             onClick={() => fileInputRef.current?.click()}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-xs font-semibold text-slate-200 border border-slate-700/80 transition"
-            title="Select multiple photos or videos to automatically assemble into a styled video"
+            title={t.uploadMediaTitle}
           >
             <Upload className="w-3.5 h-3.5 text-indigo-400" />
-            <span className="hidden sm:inline">Upload Photos/Videos</span>
+            <span className="hidden sm:inline">{t.uploadMedia}</span>
           </button>
 
           <button
@@ -741,7 +763,7 @@ export function App() {
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-indigo-600/30 transition"
           >
             <Download className="w-4 h-4" />
-            <span>Export MP4 / WebM</span>
+            <span>{t.exportVideo}</span>
           </button>
         </div>
       </header>

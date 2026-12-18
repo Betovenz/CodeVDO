@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { VideoAsset, VideoSpec } from '../types/video';
+import { getInitialLang, UI_TEXT } from '../i18n';
 import {
   CONTENT_STYLE_PRESETS,
   GeneratedVoiceScene,
@@ -130,7 +131,7 @@ export const AutoContentModal: React.FC<AutoContentModalProps> = ({
   const handleGenerateAiScript = async () => {
     setAiError(null);
     if (!apiKey.trim()) {
-      setAiError('กรุณาใส่ Google Gemini API Key ก่อนใช้งาน AI สร้างบทและซับไตเติล');
+      setAiError(UI_TEXT[getInitialLang()].apiKeyScriptErr);
       return;
     }
     setIsGeneratingScript(true);
@@ -158,17 +159,17 @@ export const AutoContentModal: React.FC<AutoContentModalProps> = ({
   const handlePreviewVoice = async () => {
     setAiError(null);
     if (!apiKey.trim()) {
-      setAiError('กรุณาใส่ Google Gemini API Key ก่อนทดสอบเสียงพากย์ AI');
+      setAiError(UI_TEXT[getInitialLang()].apiKeyPreviewErr);
       return;
     }
     const firstLine =
       subtitlesText
         .split('\n')
         .map((s) => s.trim())
-        .find(Boolean) || 'สวัสดีค่ะ ทดสอบเสียงพากย์ภาษาไทยจาก Google AI';
+        .find(Boolean) || UI_TEXT[getInitialLang()].previewSampleText;
 
     setIsSynthesizingVoice(true);
-    setVoiceProgressText('กำลังสร้างเสียงตัวอย่างจาก Google AI...');
+    setVoiceProgressText(UI_TEXT[getInitialLang()].previewGenerating);
     try {
       const { url } = await synthesizeGoogleAiVoice({
         apiKey,
@@ -201,7 +202,7 @@ export const AutoContentModal: React.FC<AutoContentModalProps> = ({
 
     if (enableAiVoice) {
       if (!apiKey.trim()) {
-        setAiError('กรุณาใส่ Google Gemini API Key เพื่อสร้างเสียงพากย์ AI (หรือปิดตัวเลือก AI Voice)');
+        setAiError(UI_TEXT[getInitialLang()].apiKeyVoiceErr);
         return;
       }
 
@@ -341,7 +342,7 @@ export const AutoContentModal: React.FC<AutoContentModalProps> = ({
                   type="text"
                   value={aiTopic}
                   onChange={(e) => setAiTopic(e.target.value)}
-                  placeholder="เช่น รีวิวโปรแกรม Shopee Tax Tool ออกใบหัก ณ ที่จ่ายอัตโนมัติ..."
+                  placeholder={UI_TEXT[getInitialLang()].topicPlaceholder}
                   className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-indigo-500"
                 />
               </div>
