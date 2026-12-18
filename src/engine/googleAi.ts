@@ -108,7 +108,7 @@ Return ONLY valid JSON matching this schema:
   ]
 }`;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(
     key
   )}`;
 
@@ -180,8 +180,8 @@ export async function synthesizeGoogleAiVoice(params: {
     throw new Error('Spoken text is empty.');
   }
 
-  // 1. Primary: Google Gemini 2.5 Flash Native Audio TTS
-  const geminiTtsUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(
+  // 1. Primary: Google Gemini 3.8 Flash TTS
+  const geminiTtsUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent?key=${encodeURIComponent(
     key
   )}`;
 
